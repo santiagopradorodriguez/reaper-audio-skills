@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.wav
+*.mp3
+*.flac
+*.rpp-bak
+*.pre-quantize.bak
+.DS_Store
+Thumbs.db
