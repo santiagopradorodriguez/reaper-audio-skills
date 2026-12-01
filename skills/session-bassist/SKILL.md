@@ -63,3 +63,12 @@ Escucha el WAV renderizado contra la bateria antes de entregarlo, verificando qu
 - **Grabar la escala cromatica una sola vez rinde para todos los temas:** recomendar al musico grabar 1 minuto tocando cada traste desde `E1` hasta `G3` con su bajo DI (3 golpes por nota, bien limpios y dejando sonar 1.5 s) para tener un banco completo sin depender de transposicion.
 - **No mezclar cadenas de ampli distintas en el mismo banco:** mantener el banco en DI puro (sin ampli ni distorsion) para poder pasarlo luego por el mismo simulador de ampli de cada mezcla en REAPER.
 - **Cuidar el release al cambiar de nota:** el sampler aplica corte monofonico con fade de `18 ms` al entrar la siguiente nota para imitar el muteo natural de mano izquierda en un bajo real y evitar barro en sub-graves.
+
+## Delegacion a Modelos Chicos (opencode por terminal)
+
+- **Tareas delegables (`opencode/deepseek-v4.1-flash-free`, `opencode/mimo-v2.6-flash-free`, `groq/qwen/qwen3.8-27b`):** construir o ampliar el banco (`sb_sampler.py build-bank`), exportar `.sfz`, correr `audit-take` y `render-midi` cuando el MIDI ya esta aprobado.
+- **Exclusivo de modelo multimodal con audio + razonamiento alto (Gemini):** auditar la toma con oido de bajista (fret buzz real vs ghost notes/slides, sustain y silencios del riff) y aprobar el render contra la bateria.
+- **Comando:**
+  ```bash
+  opencode run -m opencode/deepseek-v4.1-flash-free --auto "Ejecutar sb_sampler.py build-bank con T23_BASS_DI.wav y listar notas cubiertas/faltantes"
+  ```

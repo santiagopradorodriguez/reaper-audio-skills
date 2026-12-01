@@ -62,3 +62,13 @@ Ejecutar estrictamente en este orden para que las envolventes `<PITCHENV>` se ca
 - **Nunca invertir el orden de las fases:** afinar voces antes de alinearlas desajusta los cortes; reemplazar notas de bajo antes de cuantizar puede duplicar trabajo si se mueven los ataques.
 - **No sobre-procesar pistas que ya suenan bien:** si una guitarra o la voz Lead ya pasan la auditoria a oido, dejarlas intactas preserva la vida de la grabacion.
 - **Separar entregables finales de pruebas intermedias:** en el cierre entregar solo los archivos definitivos aprobados para no confundir al productor en REAPER.
+
+## Delegacion a Modelos Chicos (opencode por terminal)
+
+- **Tareas delegables (`opencode/deepseek-v4.1-flash-free`, `opencode/mimo-v2.6-flash-free`, `groq/qwen/qwen3.8-27b`):** inventario inicial (`inspect`), copias de `.RPP`/backups, correr scripts con parametros ya aprobados, empaquetar entregas y git/push.
+- **Revision visual rapida de PNGs (sin audio):** `opencode/nemotron-3.5-super-vl-free`.
+- **Exclusivo de modelo multimodal con audio + razonamiento alto (Gemini):** dirigir el orden entre fases, escuchar los renders entre compuertas y aprobar cada transicion. Modelos solo-texto nunca cubren la compuerta de audicion.
+- **Comando:**
+  ```bash
+  opencode run -m opencode/deepseek-v4.1-flash-free --auto "Ejecutar inspect en proyecto.RPP, hacer backup y resumir pistas/spans"
+  ```

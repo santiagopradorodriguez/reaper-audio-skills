@@ -35,3 +35,13 @@ Edicion ritmica y auditoria armonica de grado de estudio sobre proyectos `.RPP` 
 2. **Analizar sin modificar:** correr `analyze` con `--ref-drums`, `--plot` y `--preview-wav`.
 3. **Auditoria Multimodal (obligatoria):** abrir y **ver** el `.png` de forma de onda + **escuchar** el preview ANTES y DESPUES (con bateria y sin bateria). Si hay tartamudeos, ataques partidos o pifies armonicos, ajustar `--method`, `--grid`, `--strength` o `--region` y volver a escuchar.
 4. **Aplicar al `.RPP`:** solo despues de que el audio pase el propio oido del agente, correr `quantize` y verificar nuevamente el resultado.
+
+## Delegacion a Modelos Chicos (opencode por terminal)
+
+- **Tareas delegables (`opencode/deepseek-v4.1-flash-free`, `opencode/mimo-v2.6-flash-free`, `groq/qwen/qwen3.8-27b`):** `inspect`, correr `analyze`/`quantize` con `--grid` y `--method` ya elegidos, y resumir medianas y golpes rojos.
+- **Revision visual rapida de graficos de onda PNG (sin audio):** `opencode/nemotron-3.5-super-vl-free`.
+- **Exclusivo de modelo multimodal con audio + razonamiento alto (Gemini):** elegir `slip` vs `stretch`, escuchar tartamudeos en graves, distinguir lineas cromaticas de pifies `m2` y validar el pocket contra Kick/Snare.
+- **Comando:**
+  ```bash
+  opencode run -m opencode/deepseek-v4.1-flash-free --auto "Correr iq_quantize.py analyze sobre T23 y resumir median_ms_before/after"
+  ```

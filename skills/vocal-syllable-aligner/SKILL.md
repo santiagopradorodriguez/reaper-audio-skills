@@ -78,3 +78,13 @@ python3 ~/.gemini/config/skills/vocal-syllable-aligner/scripts/sa_align.py align
    - Escuchar el preview WAV comprobando cero clicks, cero consonantes cortadas, respiraciones intactas, cero flams de `S` y sensacion 100% humana.
 4. **Regla de Freno (Stop-the-Line):**
    - Si alguna frase suena cortada, robotica, con flams o fuera de tempo, **FRENAR de inmediato**, revertir con `.pre-syllable-align.bak` si se aplico, ajustar `--min-shift-ms`, `--rhythm-weight`, `--mode` o trabajar por `--region`, y volver a auditar hasta que suene de mezcla profesional.
+
+## Delegacion a Modelos Chicos (opencode por terminal)
+
+- **Tareas delegables (`opencode/deepseek-v4.1-flash-free`, `opencode/mimo-v2.6-flash-free`, `groq/qwen/qwen3.8-27b`):** `inspect`, correr `analyze`/`align` con `--mode` y parametros ya fijados, y resumir `dub_grid_before/after` y bloques movidos del JSON.
+- **Revision visual rapida de graficos PNG (sin audio):** `opencode/nemotron-3.5-super-vl-free`.
+- **Exclusivo de modelo multimodal con audio + razonamiento alto (Gemini):** escuchar flams de `S`, consonantes/eses cortadas al final de frase, respiraciones y naturalidad del groove vocal contra la bateria.
+- **Comando:**
+  ```bash
+  opencode run -m opencode/deepseek-v4.1-flash-free --auto "Correr sa_align.py analyze con --mode natural y resumir dub_grid_before vs dub_grid_after"
+  ```

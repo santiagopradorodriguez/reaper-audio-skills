@@ -34,3 +34,13 @@ Asignar siempre estado `BLOQUEANTE`, `AJUSTAR` o `APROBADO`:
 
 - No maquillar errores ni declarar exito si al escuchar el audio todavia suena raro; frenar, explicar con timestamps exactos que se escucho mal y corregir antes de entregar.
 - Si los WAVs crudos de una pista no estan en el entorno y solo existe un stem renderizado, informar claramente el alcance sin prometer cambios sobre archivos locales inexistentes.
+
+## Delegacion a Modelos Chicos (opencode por terminal)
+
+- **Tareas delegables (`opencode/deepseek-v4.1-flash-free`, `opencode/mimo-v2.6-flash-free`, `groq/qwen/qwen3.8-27b`):** correr auditorias deterministas (`supervisor_audit.py rpp`, `pocket`, `artifacts`), parsear JSONs y armar reportes de metricas/timestamps.
+- **Revision visual rapida de PNGs (sin audio):** `opencode/nemotron-3.5-super-vl-free`.
+- **Exclusivo de modelo multimodal con audio + razonamiento alto (Gemini):** Compuerta 0 obligatoria (escuchar `ANTES` vs `DESPUES` a `1.0x` y `0.5x Hard L/R`), decidir `BLOQUEANTE`/`AJUSTAR`/`APROBADO` y firmar la entrega.
+- **Comando:**
+  ```bash
+  opencode run -m opencode/deepseek-v4.1-flash-free --auto "Correr supervisor_audit.py rpp sobre proyecto.RPP y resumir saltos bruscos o fades < 4ms"
+  ```

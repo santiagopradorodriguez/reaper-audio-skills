@@ -34,3 +34,13 @@ Afinacion vocal no destructiva en proyectos `.RPP` de REAPER con criterio de ing
 - **`scripts/vt_word_patch.py`**: parcheo por palabra/silaba sobre `mapa_palabras_notas.json` (`faster-whisper`).
 - **`scripts/vt_v11_multivoice.py`**: extraccion `f0` y PSOLA nativo (`praat-parselmouth`), consenso multi-voz, `librosa.estimate_tuning` y contraste `basic-pitch` + `music21`.
 - **`scripts/vt_learn_diff.py`**: aprende preferencias del productor comparando `.RPP` IA vs `.RPP` retocado manualmente.
+
+## Delegacion a Modelos Chicos (opencode por terminal)
+
+- **Tareas delegables (`opencode/deepseek-v4.1-flash-free`, `opencode/mimo-v2.6-flash-free`, `groq/qwen/qwen3.8-27b`):** `inspect`, exportar `mapa_palabras_notas.json` (`faster-whisper`), ejecutar `vt_tune.py`/`vt_word_patch.py` con targets ya definidos y resumir alertas `[AUDIT WARNING]` del JSON.
+- **Revision visual rapida de graficos `f0` PNG (sin audio):** `opencode/nemotron-3.5-super-vl-free`.
+- **Exclusivo de modelo multimodal con audio + razonamiento alto (Gemini):** escuchar voces solas, contra piano y sobre banda; distinguir escaleritas/adornos de desafinaciones y elegir notas ante ambiguedad (clips A/B).
+- **Comando:**
+  ```bash
+  opencode run -m opencode/deepseek-v4.1-flash-free --auto "Correr vt_tune.py inspect sobre proyecto.RPP y listar pistas vocales"
+  ```

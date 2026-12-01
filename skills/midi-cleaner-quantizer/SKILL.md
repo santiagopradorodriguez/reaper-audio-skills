@@ -23,3 +23,12 @@ python3 scripts/mq_clean.py clean "<proyecto.RPP>" \
 python3 scripts/mq_clean.py analyze "<proyecto.RPP>" \
   --tracks 11 --chord-map "<chord_map.json>" --region 546 658 --preview-wav /tmp/piano_preview.wav
 ```
+
+## Delegacion a Modelos Chicos (opencode por terminal)
+
+- **Tareas delegables (`opencode/deepseek-v4.1-flash-free`, `opencode/mimo-v2.6-flash-free`, `groq/qwen/qwen3.8-27b`):** extraer eventos MIDI del `.RPP`, correr `mq_clean.py` con `--chord-map` y `--grid` ya definidos, renderizar el WAV de piano y exportar `.mid`.
+- **Exclusivo de modelo multimodal con audio + razonamiento alto (Gemini):** verificar a oido el piano resultante contra guitarras/bajo reales y validar el `chord_map` compas por compas.
+- **Comando:**
+  ```bash
+  opencode run -m opencode/deepseek-v4.1-flash-free --auto "Correr mq_clean.py analyze sobre T11 con chord_map.json y generar /tmp/piano_preview.wav"
+  ```

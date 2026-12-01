@@ -69,3 +69,13 @@ Cuando trabajes sobre un proyecto `.RPP`, usa el reporte JSON generado por `repl
 - **Nunca reemplazar notas de paso intencionales:** antes de activar reemplazos automaticos, confirma que no sean cromatismos ni adornos del arreglo.
 - **Cuidado con acordes polifonicos en guitarra:** en guitarra rasgueada, el reemplazo por copia funciona mejor por golpe de acorde completo (buscando el mismo acorde en otro compas) que por nota individual.
 - **No abusar del mismo donante:** si hay que reemplazar dos golpes seguidos de la misma nota, alternar entre donantes distintos (`#1` y `#2`) evita el efecto mecanico de "metralleta".
+
+## Delegacion a Modelos Chicos (opencode por terminal)
+
+- **Tareas delegables (`opencode/deepseek-v4.1-flash-free`, `opencode/mimo-v2.6-flash-free`, `groq/qwen/qwen3.8-27b`):** correr `nr_replace.py scan` y `replace` cuando los timestamps/notas objetivo ya fueron decididos, generar clips A/B y exportar JSON/items.
+- **Revision visual rapida de `QA_REPLACE_WAVEFORM.png` (sin audio):** `opencode/nemotron-3.5-super-vl-free`.
+- **Exclusivo de modelo multimodal con audio + razonamiento alto (Gemini):** confirmar que golpes son pifies reales y elegir el mejor donante (`--donor-rank`) escuchando timbre/ataque en `1.0x` y `0.5x`.
+- **Comando:**
+  ```bash
+  opencode run -m opencode/deepseek-v4.1-flash-free --auto "Correr nr_replace.py scan sobre T23_BASS_DI.wav y listar notas sospechosas + donantes"
+  ```
